@@ -1,0 +1,249 @@
+/* --- Existing Overlay Styles --- */
+.overlay-container {
+  position: relative; /* This ensures the hub is centered */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  padding: 20px;
+  box-sizing: border-box;
+  z-index: 10;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.overlay-section {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  background: rgba(13, 17, 23, 0.6);
+  border-radius: 8px;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform-origin: center center;
+  z-index: 11;
+}
+
+/* Positioning */
+.top-left { grid-area: 1 / 1 / 2 / 2; align-items: flex-start; justify-content: flex-start; }
+.top-right { grid-area: 1 / 2 / 2 / 3; align-items: flex-end; justify-content: flex-start; }
+.bottom-left { grid-area: 2 / 1 / 3 / 2; align-items: flex-start; justify-content: flex-end; }
+.bottom-right { grid-area: 2 / 2 / 3 / 3; align-items: flex-end; justify-content: flex-end; }
+
+/* Specific UI elements */
+.app-title { font-size: 2.5em; color: #646cff; margin-bottom: 0; }
+.app-subtitle { font-size: 1.1em; color: #aaa; margin-top: 5px; }
+.current-race-info { display: flex; gap: 10px; font-size: 1.2em; font-weight: bold; color: white; }
+.live-status {
+  background-color: #e74c3c; padding: 3px 8px; border-radius: 4px;
+  font-size: 0.8em; align-self: center;
+}
+.action-button {
+  margin-top: 10px; padding: 10px 20px; font-size: 1.1em; font-weight: bold;
+  border: none; background-color: rgba(60, 60, 60, 0.7); color: white;
+  border-radius: 5px; cursor: pointer; transition: background-color 0.3s, transform 0.2s;
+  text-decoration: none;
+  text-align: center;
+  display: block;
+}
+.action-button:hover { background-color: rgba(90, 90, 90, 0.8); transform: translateY(-2px); }
+.action-button.primary { background-color: #646cff; }
+.action-button.primary:hover { background-color: #535bf2; }
+.action-button.primary.active {
+  text-decoration: none;
+  text-underline-offset: 4px;
+  box-shadow: 0 0 10px rgba(100, 108, 255, 0.5);
+}
+.icon-button {
+  background: none; border: none; font-size: 1.5em; color: #aaa;
+  cursor: pointer; margin-top: 10px;
+}
+.icon-button:hover { color: white; }
+.modal {
+  pointer-events: auto; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%); background: rgba(13, 17, 23, 0.95);
+  border: 1px solid #646cff; border-radius: 10px; padding: 30px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); z-index: 100;
+  min-width: 400px; max-width: 80vw; color: #eee;
+}
+.modal h2 {
+  font-family: 'Aldrich', sans-serif; color: #646cff; margin-top: 0;
+  margin-bottom: 5px; text-align: center;
+}
+.close-button {
+  position: absolute; top: 10px; right: 10px; background: none; border: none;
+  font-size: 1.2em; color: white; cursor: pointer; transition: color 0.2s;
+}
+.close-button:hover { color: #e74c3c; }
+
+
+/* --- NEW: Login Hub Styles --- */
+.login-hub-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.login-wheel-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  /* Add a filter for an intense glow */
+  filter: drop-shadow(0 0 15px rgba(255, 120, 0, 0.5));
+}
+
+/* --- NEW: SVG Wheel Styles --- */
+.wheel-svg {
+  width: 100%;
+  height: 100%;
+  animation: spin 1.5s linear infinite;
+  overflow: visible; /* Allow spokes/etc to look clean */
+}
+.wheel-tire {
+  fill: #1a1a1a;
+  stroke: #333;
+  stroke-width: 8;
+}
+.wheel-rim {
+  fill: none;
+  stroke: #888;
+  stroke-width: 4;
+}
+.wheel-spoke {
+  stroke: #777;
+  stroke-width: 3;
+}
+.wheel-center {
+  fill: #555;
+  stroke: #999;
+  stroke-width: 2;
+}
+/* Re-use global spin animation from index.css */
+/* @keyframes spin { to { transform: rotate(360deg); } } */
+
+/* --- NEW: Fire Emitter Styles --- */
+.fire-emitter {
+  position: absolute;
+  /* Position it on the bottom-right of the wheel */
+  bottom: 15px;
+  right: 15px;
+  width: 1px;
+  height: 1px;
+  /* Point sparks up and to the left */
+  transform: rotate(-135deg); 
+}
+
+.fire-particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px; /* particles */
+  height: 5px;
+  background: #fff8e1; /* Start hot white/yellow */
+  border-radius: 50%;
+  opacity: 0;
+  /* Use the --i variable from JSX to stagger animation */
+  animation: fire-fly 0.8s ease-out infinite;
+  /* Use the --i variable for randomization */
+  --random-x: calc((var(--i, 1) - 20.5) * 2px); /* Spread into a cone */
+  --random-y: calc(var(--i, 1) * -1.5px); /* Vary distance slightly */
+}
+
+/* Stagger animations for 40 particles */
+.fire-particle:nth-child(1) { animation-delay: -0.02s; }
+.fire-particle:nth-child(2) { animation-delay: -0.04s; }
+.fire-particle:nth-child(3) { animation-delay: -0.06s; }
+.fire-particle:nth-child(4) { animation-delay: -0.08s; }
+.fire-particle:nth-child(5) { animation-delay: -0.1s; }
+.fire-particle:nth-child(6) { animation-delay: -0.12s; }
+.fire-particle:nth-child(7) { animation-delay: -0.14s; }
+.fire-particle:nth-child(8) { animation-delay: -0.16s; }
+.fire-particle:nth-child(9) { animation-delay: -0.18s; }
+.fire-particle:nth-child(10) { animation-delay: -0.2s; }
+.fire-particle:nth-child(11) { animation-delay: -0.22s; }
+.fire-particle:nth-child(12) { animation-delay: -0.24s; }
+.fire-particle:nth-child(13) { animation-delay: -0.26s; }
+.fire-particle:nth-child(14) { animation-delay: -0.28s; }
+.fire-particle:nth-child(15) { animation-delay: -0.3s; }
+.fire-particle:nth-child(16) { animation-delay: -0.32s; }
+.fire-particle:nth-child(17) { animation-delay: -0.34s; }
+.fire-particle:nth-child(18) { animation-delay: -0.36s; }
+.fire-particle:nth-child(19) { animation-delay: -0.38s; }
+.fire-particle:nth-child(20) { animation-delay: -0.4s; }
+.fire-particle:nth-child(21) { animation-delay: -0.42s; }
+.fire-particle:nth-child(22) { animation-delay: -0.44s; }
+.fire-particle:nth-child(23) { animation-delay: -0.46s; }
+.fire-particle:nth-child(24) { animation-delay: -0.48s; }
+.fire-particle:nth-child(25) { animation-delay: -0.5s; }
+.fire-particle:nth-child(26) { animation-delay: -0.52s; }
+.fire-particle:nth-child(27) { animation-delay: -0.54s; }
+.fire-particle:nth-child(28) { animation-delay: -0.56s; }
+.fire-particle:nth-child(29) { animation-delay: -0.58s; }
+.fire-particle:nth-child(30) { animation-delay: -0.6s; }
+.fire-particle:nth-child(31) { animation-delay: -0.62s; }
+.fire-particle:nth-child(32) { animation-delay: -0.64s; }
+.fire-particle:nth-child(33) { animation-delay: -0.66s; }
+.fire-particle:nth-child(34) { animation-delay: -0.68s; }
+.fire-particle:nth-child(35) { animation-delay: -0.7s; }
+.fire-particle:nth-child(36) { animation-delay: -0.72s; }
+.fire-particle:nth-child(37) { animation-delay: -0.74s; }
+.fire-particle:nth-child(38) { animation-delay: -0.76s; }
+.fire-particle:nth-child(39) { animation-delay: -0.78s; }
+.fire-particle:nth-child(40) { animation-delay: -0.8s; }
+
+
+/* New "fire" animation */
+@keyframes fire-fly {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+    background-color: #fff8e1; /* Bright white-yellow */
+  }
+  30% {
+    background-color: #ffc800; /* Yellow */
+  }
+  100% {
+    /* Fly outwards in a randomized cone */
+    transform: translate(var(--random-x), calc(-80px + var(--random-y))) scale(0);
+    opacity: 0;
+    background-color: #e74c3c; /* Red fade */
+  }
+}
+/* END NEW STYLES */
+
+
+.login-button {
+  font-family: 'Aldrich', sans-serif;
+  font-size: 1.5em;
+  font-weight: bold;
+  padding: 15px 30px;
+  border-radius: 10px;
+  border: 2px solid #646cff;
+  background: rgba(100, 108, 255, 0.2);
+  color: white;
+  cursor: pointer;
+  letter-spacing: 1px;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+.login-button:hover {
+  background: #646cff;
+  box-shadow: 0 0 25px rgba(100, 108, 255, 0.7);
+  transform: scale(1.05);
+}
+
